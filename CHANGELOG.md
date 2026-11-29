@@ -10,6 +10,7 @@
 
 ## [Unreleased]
 
+- `game/` 分区（豫东战役战棋作战指令：模板、数据样例、示意图与讨论稿）迁出至游戏研发领域仓意图子模块 `quanttide-intention-of-game-development` 的 `qtgame-war/`；README 文档索引与 `myst.yml` 目录同步，源侧不留副本
 - `default/冥想音频.md`：冥想音频方向，自 `data/context` 按资产契约迁入
 - qtfounder 路线图标记 fiction/memory 废弃：`qtfounder/index.md` 新增「待删除」节（provider 整模块、site 创作数据五处、docs 五篇），「新增」下资产结构与创意写作两条计划标作废；与 qtfounder 仓 `docs/dev-guide/roadmap.md` 同步
 
