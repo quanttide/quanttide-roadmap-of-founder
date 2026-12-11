@@ -10,6 +10,7 @@
 
 ## [Unreleased]
 
+- `media/ROADMAP.md`：创意与新媒体边界口径（把美食的改回去），自 `data/context` 按资产契约迁入
 - `credit/credit-record.md` 归位，自 context 迁入
 
 - `game/` 分区（豫东战役战棋作战指令：模板、数据样例、示意图与讨论稿）迁出至游戏研发领域仓意图子模块 `quanttide-intention-of-game-development` 的 `qtgame-war/`；README 文档索引与 `myst.yml` 目录同步，源侧不留副本
