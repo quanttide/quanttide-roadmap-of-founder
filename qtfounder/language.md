@@ -16,7 +16,7 @@
 
 ```bash
 qtfounder audit                                        # 每期一处，给人看
-qtfounder language . --rules apps/qtfounder/src/cli/src/language/default-contract.toml --json
+material language . --rules ~/repos/quanttide/domains/quanttide-write/apps/qtcloud-write/src/cli/src/language/default-contract.toml --json
 grep -rn "<词>" --include='*.md' .                     # 补漏
 git log -S"<词>" --oneline                             # 查来历
 ```
