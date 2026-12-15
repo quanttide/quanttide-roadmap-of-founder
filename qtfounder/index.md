@@ -20,9 +20,9 @@ audience: maintainer
 - 反思四条清单【待验证】（2026-10-30）：无主的行／不确定项堆积／边界外渗／绕开框架打补丁，照意图驱动编程的防偏移规则提的，还没跑满一轮真实反思，按 Roadmap 手册元原则不当已验证的写
 - 四条的验收标准：连续两轮报的命中都举得出具体一处，且报「全空」那轮是真没缺陷而不是清单太宽；过了才撕待验证的标，不过就改描述或删
 - [ ] journal 恢复引入双副本：qtclass 35 篇回公司日志后与实训基地日志仓 28 篇同文并存，事实源未定（2026-11-11，反思 unresolved-piling）；验收：两仓定一为事实源，或明确并存规则并写进两仓 AGENTS
-- [ ] qtfounder 契约双源漂移：内嵌契约与 `~/.config/qtfounder/code/default-contract.toml` 落盘副本各自为政，副本不随升级刷新——本轮缺 `[[reflect]]` 卡死反思命令，靠手工 cp 对齐（2026-11-11，反思 patch-over-framework）；验收：升级二进制后 `qtfounder code reflect` 直接可用，无需手工同步
-- [ ] 两条 Skill 失去 lint 归属：`write-express`/`write-review` 随 write 命令迁 qtcloud-write 后，qtfounder 契约已摘 `write` 范围，qtcloud-write 侧没有 lint 契约，名字与正文漂移无人报（2026-12-15，反思 unresolved-piling）；验收：qtcloud-write 有一条能跑的 lint（契约登记 write 范围）并对两条 Skill 跑出结果
-- [ ] 迁移把跨 CLI 共享面变成跨仓双源：体会文件 `experiences.json` 两仓各一份 Rust 实现，体裁/读者/主题画像取值在 qtfounder docs 契约与 qtcloud-write write 契约两处手改（同仓对齐测试已随迁删除，只剩注释互指），任一侧加字段或改取值，共享文件与 front matter 校验就半边坏（2026-12-15，反思 patch-over-framework）；验收：一侧改动后另一侧复跑 `material write` 与 `qtfounder code review --experiences` 不报错，或把体会存储与画像取值下沉为单点实现
+- [ ] qtfounder 契约双源漂移：落盘副本不随升级刷新——`code` 侧已随迁移收口（2026-12-15：契约迁 qtcloud-code 后内嵌默认随二进制升级，缺省不再装用户级副本，`~/.config/qtfounder/code/` 待清），`think` 本就内置兜底；余 `language`／`docs`／`asset` 三层仍靠 `~/.config/qtfounder/<模块>/` 副本，副本旧了静默用旧阈值（2026-11-11，反思 patch-over-framework；2026-12-15 收窄到余下三层）；验收：升级二进制后 `qtfounder language`／`docs` 直接可用，无需手工同步
+- [ ] 四条 Skill 失去 lint 归属：`write-express`/`write-review` 随 write 命令迁 qtcloud-write、`code-reflect`/`code-review` 随 code 命令迁 qtcloud-code 后，qtfounder 契约已摘 `write`、`code` 范围，两个 qtcloud 侧都没有 lint 契约，名字与正文漂移无人报（2026-12-15，反思 unresolved-piling）；验收：qtcloud-write 与 qtcloud-code 各有一条能跑的 lint（契约登记 write/code 范围）并对各自两条 Skill 跑出结果
+- [ ] 迁移把跨 CLI 共享面变成跨仓双源：体会文件 `experiences.json` 由 qtcloud-write 与 qtcloud-code 各存一份 Rust 实现（qtfounder 侧已随 code 迁出整删），体裁/读者/主题画像取值在 qtfounder docs 契约与 qtcloud-write write 契约两处手改（同仓对齐测试已随迁删除，只剩注释互指），任一侧加字段或改取值，共享文件与 front matter 校验就半边坏（2026-12-15，反思 patch-over-framework）；验收：一侧改动后另一侧复跑 `material write` 与 `qtcloud-code assess review --experiences` 不报错，或把体会存储与画像取值下沉为单点实现
 
 取法与反样本目录见[文档审计路线图](docs.md)「阶段三」。
 
@@ -48,6 +48,11 @@ audience: maintainer
 ### 写作
 
 - [ ] 封装到 toolkit 仓库，然后对比写作云
+
+### 代码
+
+- [x] `code` 两道（`reflect`／`review`）与多语言事实面提取迁 qtcloud-code 的 `assess`，qtfounder 侧整体下线，`language` 反向依赖 `qtcloud-code-cli` 的 lib（2026-12-15）
+- [ ] 提取器与 IR 封装到 toolkit 仓库 `packages/rust`，qtfounder 与 qtcloud-code 都从 toolkit 取，不再经 CLI crate 互依赖
 
 ## qtcloud 组织验证
 
