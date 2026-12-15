@@ -20,11 +20,11 @@ audience: maintainer
 - 反思四条清单【待验证】（2026-10-30）：无主的行／不确定项堆积／边界外渗／绕开框架打补丁，照意图驱动编程的防偏移规则提的，还没跑满一轮真实反思，按 Roadmap 手册元原则不当已验证的写
 - 四条的验收标准：连续两轮报的命中都举得出具体一处，且报「全空」那轮是真没缺陷而不是清单太宽；过了才撕待验证的标，不过就改描述或删
 - [ ] journal 恢复引入双副本：qtclass 35 篇回公司日志后与实训基地日志仓 28 篇同文并存，事实源未定（2026-11-11，反思 unresolved-piling）；验收：两仓定一为事实源，或明确并存规则并写进两仓 AGENTS
-- [ ] qtfounder 契约双源漂移：落盘副本不随升级刷新——`code` 侧已随迁移收口（2026-12-15：契约迁 qtcloud-code 后内嵌默认随二进制升级，缺省不再装用户级副本，`~/.config/qtfounder/code/` 待清），`language` 侧同日随迁 qtcloud-write 改内嵌兜底（`~/.config/qtfounder/language/` 待清），`think` 本就内置兜底；余 `docs`／`asset` 两层仍靠 `~/.config/qtfounder/<模块>/` 副本，副本旧了静默用旧阈值（2026-11-11，反思 patch-over-framework；2026-12-15 收窄到余下两层）；验收：升级二进制后 `qtfounder docs` 直接可用，无需手工同步
+- [ ] qtfounder 契约双源漂移：落盘副本不随升级刷新——`code` 侧已随迁移收口（2026-12-15：契约迁 qtcloud-code 后内嵌默认随二进制升级，缺省不再装用户级副本，`~/.config/qtfounder/code/` 待清），`language` 侧同日随迁 qtcloud-write 改内嵌兜底（`~/.config/qtfounder/language/` 待清），`docs` 侧随后迁 qtcloud-docs 同样改内嵌（`~/.config/qtfounder/docs/` 待清），`think` 本就内置兜底；余 `asset`／`agent` 两层仍靠 `~/.config/qtfounder/<模块>/` 副本，副本旧了静默用旧阈值（2026-11-11，反思 patch-over-framework；2026-12-15 收窄到余下两层）；验收：升级二进制后 `qtfounder asset` 直接可用，无需手工同步
 - [ ] 四条 Skill 失去 lint 归属：`write-express`/`write-review` 随 write 命令迁 qtcloud-write、`code-reflect`/`code-review` 随 code 命令迁 qtcloud-code 后，qtfounder 契约已摘 `write`、`code` 范围，两个 qtcloud 侧都没有 lint 契约，名字与正文漂移无人报；`language-govern` 同日因 `language` 摘出 `cli_scopes`，正文命令改指 `material language` 后 lint 不再核对它（2026-12-15，反思 unresolved-piling；language 补记同日）；验收：qtcloud-write 与 qtcloud-code 各有一条能跑的 lint（契约登记 write/code 范围）并对各自两条 Skill 跑出结果，language-govern 的命令面有核对
 - [ ] 契约查找逻辑跨仓四份抄写：qtfounder `core::contract::find`、qtcloud-write `write/contract.rs`、qtcloud-code `assess/rules.rs` 各存一份，language 迁出时又照 qtcloud-code 的纯函数形式抄了第四份（qtcloud-write `language/contract.rs` 的 `find_contract_from`，2026-12-15）——查找顺序与兜底语义要改就得改四处、漂移无人报（2026-12-15，反思 patch-over-framework；同日 language 第四份）；验收：查找顺序收敛为单点实现（toolkit 或共享约定测试），四仓行为由同一组断言钉住
 - [ ] qtfounder 对 narrative-engineering 走 git 依赖且无版本钉扎：`Cargo.toml` 只有 `git = ...` 不带 rev/tag，版本纪律全靠 `Cargo.lock`——一次 `cargo update` 就跳到 qtcloud-write main 最新，而 qtcloud-write 没有 qtcloud-code 那样的 `cli/v*` tag 发布流水线，main 上的破坏性改动会直接打破 qtfounder 构建（2026-12-15，反思 unresolved-piling，D2 选 git 依赖省 token 时未记此代价）；验收：qtcloud-write 立 tag 发布纪律后改指 tag，或 qtfounder CI 加 `--locked` 并约定 update 时机
-- [ ] 迁移把跨 CLI 共享面变成跨仓双源：体会文件 `experiences.json` 由 qtcloud-write 与 qtcloud-code 各存一份 Rust 实现（qtfounder 侧已随 code 迁出整删），体裁/读者/主题画像取值在 qtfounder docs 契约与 qtcloud-write write 契约两处手改（同仓对齐测试已随迁删除，只剩注释互指），任一侧加字段或改取值，共享文件与 front matter 校验就半边坏（2026-12-15，反思 patch-over-framework）；验收：一侧改动后另一侧复跑 `material write` 与 `qtcloud-code assess review --experiences` 不报错，或把体会存储与画像取值下沉为单点实现
+- [ ] 迁移把跨 CLI 共享面变成跨仓双源：体会文件 `experiences.json` 由 qtcloud-write 与 qtcloud-code 各存一份 Rust 实现（qtfounder 侧已随 code 迁出整删），体裁/读者/主题画像取值在 qtcloud-docs docs 契约与 qtcloud-write write 契约两处手改（qtfounder 侧已随 docs 迁出整删，同仓对齐测试更早已删，只剩注释互指），任一侧加字段或改取值，共享文件与 front matter 校验就半边坏（2026-12-15，反思 patch-over-framework）；验收：一侧改动后另一侧复跑 `material write` 与 `qtcloud-code assess review --experiences` 不报错，或把体会存储与画像取值下沉为单点实现
 
 取法与反样本目录见[文档审计路线图](docs.md)「阶段三」。
 
@@ -61,6 +61,12 @@ audience: maintainer
 - [x] `language`（自然语言六层＋编程语言四层）迁 qtcloud-write 的 `material language`，`write review` 报告并入语言学六层命中节，qtfounder 侧整体下线（2026-12-15）
 - [x] `audit` 与写入闸门反向依赖 `narrative-engineering`（git 依赖＋仓根 workspace），契约改 `Contract::load` 内嵌默认兜底；`qtcloud-code-cli` 随 language 移出 qtfounder，tree-sitter 传递链一并消失（2026-12-15）
 - [ ] `language-govern` Skill 留 qtfounder，正文命令已改指 `material language`；词表单点在 qtcloud-write 仓 `src/cli/src/language/default-contract.toml`，本仓不再持有副本
+
+### 文档
+
+- [x] `docs` 七层审计迁 qtcloud-docs 的 `qtcloud-docs docs`（8 个文件零差异以新家为准），`check` 技能索引比对与 `format` 同居，qtfounder 侧整体下线（2026-12-15）
+- [x] qtcloud-docs 立 lib（`qtcloud_docs_cli`）并发 crates.io `0.1.0-alpha.2`（组织 secret 走 build-cli→release-cli 链）；契约按配方改内嵌默认兜底；`audit` 合并器反向依赖 `qtcloud-docs-cli`，与 narrative-engineering 并列两条跨仓依赖（2026-12-15）
+- [ ] audit 现挂两条跨仓依赖（git 的 narrative-engineering＋crates 的 qtcloud-docs-cli）；若再迁域（qtcloud-audit 无 Rust CLI）或依赖收敛（toolkit），在冻结收口时一并定
 
 ## qtcloud 组织验证
 
