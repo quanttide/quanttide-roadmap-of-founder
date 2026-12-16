@@ -20,7 +20,7 @@ audience: maintainer
 - 反思四条清单【待验证】（2026-10-30）：无主的行／不确定项堆积／边界外渗／绕开框架打补丁，照意图驱动编程的防偏移规则提的，还没跑满一轮真实反思，按 Roadmap 手册元原则不当已验证的写
 - 四条的验收标准：连续两轮报的命中都举得出具体一处，且报「全空」那轮是真没缺陷而不是清单太宽；过了才撕待验证的标，不过就改描述或删
 - [ ] journal 恢复引入双副本：qtclass 35 篇回公司日志后与实训基地日志仓 28 篇同文并存，事实源未定（2026-11-11，反思 unresolved-piling）；验收：两仓定一为事实源，或明确并存规则并写进两仓 AGENTS
-- [ ] qtfounder 契约双源漂移：落盘副本不随升级刷新——`code` 侧已随迁移收口（2026-12-15：契约迁 qtcloud-code 后内嵌默认随二进制升级，缺省不再装用户级副本，`~/.config/qtfounder/code/` 待清），`language` 侧同日随迁 qtcloud-write 改内嵌兜底（`~/.config/qtfounder/language/` 待清），`docs` 侧随后迁 qtcloud-docs 同样改内嵌（`~/.config/qtfounder/docs/` 待清），`think` 本就内置兜底；余 `asset`／`agent` 两层仍靠 `~/.config/qtfounder/<模块>/` 副本，副本旧了静默用旧阈值（2026-11-11，反思 patch-over-framework；2026-12-15 收窄到余下两层）；验收：升级二进制后 `qtfounder asset` 直接可用，无需手工同步
+- [ ] qtfounder 契约双源漂移：落盘副本不随升级刷新——`code` 侧已随迁移收口（2026-12-15：契约迁 qtcloud-code 后内嵌默认随二进制升级，缺省不再装用户级副本，`~/.config/qtfounder/code/` 待清），`language` 侧同日随迁 qtcloud-write 改内嵌兜底（`~/.config/qtfounder/language/` 待清），`docs` 侧随后迁 qtcloud-docs 同样改内嵌（`~/.config/qtfounder/docs/` 待清），`think` 侧随迁 qtcloud-think（本就内置兜底，`~/.config/qtfounder/think/` 待清）；余 `asset`／`agent` 两层仍靠 `~/.config/qtfounder/<模块>/` 副本，副本旧了静默用旧阈值（2026-11-11，反思 patch-over-framework；2026-12-15 收窄到余下两层）；验收：升级二进制后 `qtfounder asset` 直接可用，无需手工同步
 - [ ] 四条 Skill 失去 lint 归属：`write-express`/`write-review` 随 write 命令迁 qtcloud-write、`code-reflect`/`code-review` 随 code 命令迁 qtcloud-code 后，qtfounder 契约已摘 `write`、`code` 范围，两个 qtcloud 侧都没有 lint 契约，名字与正文漂移无人报；`language-govern` 同日因 `language` 摘出 `cli_scopes`，正文命令改指 `material language` 后 lint 不再核对它（2026-12-15，反思 unresolved-piling；language 补记同日）；验收：qtcloud-write 与 qtcloud-code 各有一条能跑的 lint（契约登记 write/code 范围）并对各自两条 Skill 跑出结果，language-govern 的命令面有核对
 - [ ] 契约查找逻辑跨仓五份抄写：qtfounder `core::contract::find`、qtcloud-write `write/contract.rs`、qtcloud-code `assess/rules.rs`、qtcloud-write `language/contract.rs` 的 `find_contract_from`（language 轮抄的第四份），docs 迁出时又照同款配方抄了第五份（qtcloud-docs `docs/contract.rs`，2026-12-15）——查找顺序与兜底语义要改就得改五处、漂移无人报（2026-12-15，反思 patch-over-framework；同日 language 第四份、docs 第五份）；验收：查找顺序收敛为单点实现（toolkit 或共享约定测试），各仓行为由同一组断言钉住
 - [ ] qtcloud CLI 发版纪律两套并存、漂移无人报：qtcloud-code 的 release 链有覆盖率 ≥90% 门禁、CHANGELOG 版本校验与三平台二进制产物，qtcloud-docs 的 build-cli 只有 fmt/clippy/test（docs 轮新立时按最小走，2026-12-15）——同为 `cli/v*` tag 发布，门禁宽严不一致，哪天 crates.io 上的产物质量没有统一标尺（2026-12-15，反思 unresolved-piling）；验收：两仓 build-cli 同构（coverage、changelog、产物三件套取齐或明确豁免并写进各自 AGENTS）
@@ -68,6 +68,11 @@ audience: maintainer
 - [x] `docs` 七层审计迁 qtcloud-docs 的 `qtcloud-docs docs`（8 个文件零差异以新家为准），`check` 技能索引比对与 `format` 同居，qtfounder 侧整体下线（2026-12-15）
 - [x] qtcloud-docs 立 lib（`qtcloud_docs_cli`）并发 crates.io `0.1.0-alpha.2`（组织 secret 走 build-cli→release-cli 链）；契约按配方改内嵌默认兜底；`audit` 合并器反向依赖 `qtcloud-docs-cli`，与 narrative-engineering 并列两条跨仓依赖（2026-12-15）
 - [ ] audit 现挂两条跨仓依赖（git 的 narrative-engineering＋crates 的 qtcloud-docs-cli）；若再迁域（qtcloud-audit 无 Rust CLI）或依赖收敛（toolkit），在冻结收口时一并定
+
+### 认知
+
+- [x] `think`（load/reflect/model）迁 qtcloud-think 的 `qtcloud-think think`，qtfounder 侧整体下线；qtcloud-think 立 bin 入口与 build-cli/release-cli 发布链，crates.io 首发 `0.1.0-alpha.2`（2026-12-16）
+- [ ] think-reflect Skill 留 qtfounder，正文命令已改指 `qtcloud-think think reflect`；认知模型契约随迁（本就内置兜底），`~/.config/qtfounder/think/` 待清
 
 ## qtcloud 组织验证
 
