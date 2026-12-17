@@ -20,9 +20,9 @@ audience: maintainer
 - 反思四条清单【待验证】（2026-10-30）：无主的行／不确定项堆积／边界外渗／绕开框架打补丁，照意图驱动编程的防偏移规则提的，还没跑满一轮真实反思，按 Roadmap 手册元原则不当已验证的写
 - 四条的验收标准：连续两轮报的命中都举得出具体一处，且报「全空」那轮是真没缺陷而不是清单太宽；过了才撕待验证的标，不过就改描述或删
 - [ ] journal 恢复引入双副本：qtclass 35 篇回公司日志后与实训基地日志仓 28 篇同文并存，事实源未定（2026-11-11，反思 unresolved-piling）；验收：两仓定一为事实源，或明确并存规则并写进两仓 AGENTS
-- [ ] qtfounder 契约双源漂移：落盘副本不随升级刷新——`code` 侧已随迁移收口（2026-12-15：契约迁 qtcloud-code 后内嵌默认随二进制升级，缺省不再装用户级副本，`~/.config/qtfounder/code/` 待清），`language` 侧同日随迁 qtcloud-write 改内嵌兜底（`~/.config/qtfounder/language/` 待清），`docs` 侧随后迁 qtcloud-docs 同样改内嵌（`~/.config/qtfounder/docs/` 待清），`think` 侧随迁 qtcloud-think（本就内置兜底，`~/.config/qtfounder/think/` 待清）；余 `asset`／`agent` 两层仍靠 `~/.config/qtfounder/<模块>/` 副本，副本旧了静默用旧阈值（2026-11-11，反思 patch-over-framework；2026-12-15 收窄到余下两层）；验收：升级二进制后 `qtfounder asset` 直接可用，无需手工同步
+- [ ] qtfounder 契约双源漂移：落盘副本不随升级刷新——`code` 侧已随迁移收口（2026-12-15：契约迁 qtcloud-code 后内嵌默认随二进制升级，缺省不再装用户级副本，`~/.config/qtfounder/code/` 待清），`language` 侧同日随迁 qtcloud-write 改内嵌兜底（`~/.config/qtfounder/language/` 待清），`docs` 侧随后迁 qtcloud-docs 同样改内嵌（`~/.config/qtfounder/docs/` 待清），`think` 侧随迁 qtcloud-think（本就内置兜底，`~/.config/qtfounder/think/` 待清），`asset` 侧随迁 qtcloud-asset 的 `schema` 改内嵌兜底（2026-12-17，`~/.config/qtfounder/asset/` 待清）；余 `agent` 一层仍靠 `~/.config/qtfounder/<模块>/` 副本，副本旧了静默用旧阈值（2026-11-11，反思 patch-over-framework；2026-12-17 收窄到仅余 `agent` 一层）；验收：升级二进制后 `qtfounder agent` 直接可用，无需手工同步
 - [ ] 四条 Skill 失去 lint 归属：`write-express`/`write-review` 随 write 命令迁 qtcloud-write、`code-reflect`/`code-review` 随 code 命令迁 qtcloud-code 后，qtfounder 契约已摘 `write`、`code` 范围，两个 qtcloud 侧都没有 lint 契约，名字与正文漂移无人报；`language-govern` 同日因 `language` 摘出 `cli_scopes`，正文命令改指 `material language` 后 lint 不再核对它（2026-12-15，反思 unresolved-piling；language 补记同日）；验收：qtcloud-write 与 qtcloud-code 各有一条能跑的 lint（契约登记 write/code 范围）并对各自两条 Skill 跑出结果，language-govern 的命令面有核对
-- [ ] 契约查找逻辑跨仓六份抄写：qtfounder `core::contract::find`、qtcloud-write `write/contract.rs`、qtcloud-code `assess/rules.rs`、qtcloud-write `language/contract.rs` 的 `find_contract_from`（language 轮抄的第四份），docs 迁出时又照同款配方抄了第五份（qtcloud-docs `docs/contract.rs`，2026-12-15），think 迁出时 model.rs 的查找逻辑随迁成第六份（qtcloud-think `model.rs`，2026-12-16）——查找顺序与兜底语义要改就得改六处、漂移无人报（2026-12-15，反思 patch-over-framework；同日 language 第四份、docs 第五份；2026-12-16 think 第六份）；验收：查找顺序收敛为单点实现（toolkit 或共享约定测试），各仓行为由同一组断言钉住
+- [ ] 契约查找逻辑跨仓七份抄写：qtfounder `core::contract::find`、qtcloud-write `write/contract.rs`、qtcloud-code `assess/rules.rs`、qtcloud-write `language/contract.rs` 的 `find_contract_from`（language 轮抄的第四份），docs 迁出时又照同款配方抄了第五份（qtcloud-docs `docs/contract.rs`，2026-12-15），think 迁出时 model.rs 的查找逻辑随迁成第六份（qtcloud-think `model.rs`，2026-12-16），asset 迁出时 schema/contract.rs 照同款配方抄了第七份（qtcloud-asset `schema/contract.rs`，2026-12-17）——查找顺序与兜底语义要改就得改七处、漂移无人报（2026-12-15，反思 patch-over-framework；同日 language 第四份、docs 第五份；2026-12-16 think 第六份；2026-12-17 asset 第七份）；验收：查找顺序收敛为单点实现（toolkit 或共享约定测试），各仓行为由同一组断言钉住
 - [ ] qtcloud-think 的 analyze/repo 模块声明在 think 迁入时被删（lib.rs 原本声明四模块但只有 config.rs 存在，analyze/repo 文件缺失编译不过）——这两个模块是思考云的规划意图，删声明等于放弃规划且没记去哪（2026-12-16，反思 unresolved-piling）；验收：analyze/repo 的规划意图写进 qtcloud-think 的 ROADMAP 或 AGENTS，或明确不做
 - [ ] qtcloud CLI 发版纪律两套并存、漂移无人报：qtcloud-code 的 release 链有覆盖率 ≥90% 门禁、CHANGELOG 版本校验与三平台二进制产物，qtcloud-docs 的 build-cli 只有 fmt/clippy/test（docs 轮新立时按最小走，2026-12-15）——同为 `cli/v*` tag 发布，门禁宽严不一致，哪天 crates.io 上的产物质量没有统一标尺（2026-12-15，反思 unresolved-piling）；验收：两仓 build-cli 同构（coverage、changelog、产物三件套取齐或明确豁免并写进各自 AGENTS）
 - [ ] qtfounder 对 narrative-engineering 走 git 依赖且无版本钉扎：`Cargo.toml` 只有 `git = ...` 不带 rev/tag，版本纪律全靠 `Cargo.lock`——一次 `cargo update` 就跳到 qtcloud-write main 最新，而 qtcloud-write 没有 qtcloud-code 那样的 `cli/v*` tag 发布流水线，main 上的破坏性改动会直接打破 qtfounder 构建（2026-12-15，反思 unresolved-piling，D2 选 git 依赖省 token 时未记此代价）；验收：qtcloud-write 立 tag 发布纪律后改指 tag，或 qtfounder CI 加 `--locked` 并约定 update 时机
@@ -46,7 +46,7 @@ audience: maintainer
 
 ### 资产
 
-- [ ] 先封装到 toolkit 仓库，然后迁移到 qtcloud-asset
+- [x] `asset`（`contract`／`catalog`／`relation`／`axiom` 四个只读视图与资产契约）迁 qtcloud-asset 的 `schema` 子命令组，契约改内嵌默认兜底，qtfounder 侧整体下线（2026-12-17）
 - [ ] 评估是否以及如何基于 OSS 的资产管理功能合并
 
 ### 写作
